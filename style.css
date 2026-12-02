@@ -1,0 +1,2632 @@
+
+/* =================================
+   PENGATURAN DASAR
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+}
+
+
+/* =================================
+   BOARD / LATAR PERMAINAN
+================================= */
+
+#board {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background-color: #dcecf4;
+    background-image: url('images/background/bg-semi.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 0px bottom;
+
+    z-index: 1;
+}
+
+
+/* =================================
+   PERGANTIAN LATAR (DITAMBAH)
+================================= */
+
+#bg-fade {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+
+    background-size: cover;
+    background-repeat: repeat-x;
+}
+
+/* 1.5s = lama peralihan, makin besar makin pelan */
+#bg-fade.memudar {
+    visibility: visible;
+    animation: pudar 1.5s ease-in-out forwards;
+}
+
+@keyframes pudar {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    position: relative;
+    z-index: 10;
+
+    width: 100%;
+    pointer-events: none;
+}
+
+#header h3 {
+    font-family: 'Bungee', sans-serif;
+    font-size: 22px;
+
+    color: white;
+    -webkit-text-stroke: 1px black;
+
+    margin: 15px 25px;
+}
+
+/* DIUBAH: nama pembuat diletakkan di bawah Score, Nyawa, Bintang */
+#header h5 {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    padding: 0 10px;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    text-align: center;
+    color: black;
+    margin: 0;
+}
+
+h2 {
+    font-family: 'UnifrakturCook', cursive;
+    font-weight: 700;
+}
+
+
+/* =================================
+   AREA PERMAINAN
+================================= */
+
+#area {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 2;
+
+    /* Area harus bisa menerima klik untuk melompat */
+    pointer-events: auto;
+}
+
+
+/* =================================
+   ANIMASI LARI RUBAH
+================================= */
+
+@keyframes lari {
+    0% {
+        background-image: url('images/hewan/imut_1.png');
+    }
+
+    20% {
+        background-image: url('images/hewan/imut_2.png');
+    }
+
+    50% {
+        background-image: url('images/hewan/imut_3.png');
+    }
+
+    75% {
+        background-image: url('images/hewan/imut_4.png');
+    }
+
+    100% {
+        background-image: url('images/hewan/imut_1.png');
+    }
+}
+
+
+/* =================================
+   ANIMASI LARI PANDA
+================================= */
+
+@keyframes lari-panda {
+    0% {
+        background-image: url('images/hewan/panda_1.png');
+    }
+
+    20% {
+        background-image: url('images/hewan/panda_2.png');
+    }
+
+    50% {
+        background-image: url('images/hewan/panda_3.png');
+    }
+
+    75% {
+        background-image: url('images/hewan/panda_4.png');
+    }
+
+    100% {
+        background-image: url('images/hewan/panda_1.png');
+    }
+}
+
+
+/* =================================
+   ANIMASI LARI KUCING
+================================= */
+
+@keyframes lari-kucing {
+    0% {
+        background-image: url('images/hewan/kucing_1.png');
+    }
+
+    20% {
+        background-image: url('images/hewan/kucing_2.png');
+    }
+
+    50% {
+        background-image: url('images/hewan/kucing_3.png');
+    }
+
+    75% {
+        background-image: url('images/hewan/kucing_4.png');
+    }
+
+    100% {
+        background-image: url('images/hewan/kucing_1.png');
+    }
+}
+
+
+/* =================================
+   ANIMASI LARI KELINCI
+================================= */
+
+@keyframes lari-kelinci {
+    0% {
+        background-image: url('images/hewan/kelinci_1.png');
+    }
+
+    20% {
+        background-image: url('images/hewan/kelinci_2.png');
+    }
+
+    50% {
+        background-image: url('images/hewan/kelinci_3.png');
+    }
+
+    75% {
+        background-image: url('images/hewan/kelinci_4.png');
+    }
+
+    100% {
+        background-image: url('images/hewan/kelinci_1.png');
+    }
+}
+
+
+/* =================================
+   KARAKTER HEWAN
+================================= */
+
+#hewan {
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    left: 50px;
+    bottom: 55px;
+
+    margin: 0;
+
+    background-image: url('images/hewan/imut_1.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    animation: lari 0.3s steps(1) infinite;
+
+    /* DIHAPUS: transition bottom, gerak lompat diatur script.js */
+
+    z-index: 5;
+    pointer-events: auto;
+}
+
+/* =================================
+   KARAKTER YANG DIPILIH
+================================= */
+
+#hewan[data-character="rubah"] {
+    animation: lari 0.3s steps(1) infinite;
+    background-image: url('images/hewan/imut_1.png');
+}
+
+#hewan[data-character="panda"] {
+    animation: lari-panda 0.3s steps(1) infinite;
+    background-image: url('images/hewan/panda_1.png');
+}
+
+#hewan[data-character="kucing"] {
+    animation: lari-kucing 0.3s steps(1) infinite;
+    background-image: url('images/hewan/kucing_1.png');
+}
+
+#hewan[data-character="kelinci"] {
+    animation: lari-kelinci 0.3s steps(1) infinite;
+    background-image: url('images/hewan/kelinci_1.png');
+}
+
+
+/* =================================
+   KARAKTER SAAT LOMPAT
+================================= */
+
+#hewan.freeze {
+    animation: none !important;
+}
+
+#hewan.freeze[data-character="rubah"] {
+    background-image: url('images/hewan/imut_3.png');
+}
+
+#hewan.freeze[data-character="panda"] {
+    background-image: url('images/hewan/panda_3.png');
+}
+
+#hewan.freeze[data-character="kucing"] {
+    background-image: url('images/hewan/kucing_3.png');
+}
+
+#hewan.freeze[data-character="kelinci"] {
+    background-image: url('images/hewan/kelinci_3.png');
+}
+
+
+/* =================================
+   BOX / RINTANGAN
+================================= */
+
+.box {
+    position: absolute;
+
+    width: 60px;
+    height: 60px;
+
+    bottom: 55px;
+    margin: 0;
+
+    background-image: url('images/obstacle/pinkbox.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+    z-index: 4;
+}
+
+
+/* =================================
+   KOIN / BINTANG
+================================= */
+
+@keyframes coin {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: -81px 0;
+    }
+}
+
+.coin_sprite {
+    display: block;
+
+    position: absolute;
+
+    width: 15px;
+    height: 20px;
+
+    margin: 0;
+
+    background-image: url('images/coin/bintang.png');
+    background-repeat: no-repeat;
+    background-color: transparent;
+
+    animation: coin 0.5s steps(5) infinite;
+
+    transform: scale(2);
+    transform-origin: center center;
+
+    pointer-events: none;
+    z-index: 4;
+}
+
+
+/* =================================
+   MENU PILIH MODE
+================================= */
+
+#mode-menu {
+    position: fixed;
+    z-index: 500;
+
+    inset: 0;
+
+    display: none; /* DIUBAH: dibuka lewat tombol Main */
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    pointer-events: auto;
+}
+
+
+/* =================================
+   KOTAK MENU UTAMA
+================================= */
+
+.mode-box {
+    position: relative;
+    z-index: 501;
+
+    width: 90%;
+    max-width: 650px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 3px solid white;
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 35px rgba(50, 60, 80, 0.2);
+}
+
+.mode-box h2 {
+    font-size: 34px;
+    color: #607D91;
+    margin: 0 0 10px;
+}
+
+.mode-description {
+    color: #71818C;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 25px;
+}
+
+
+/* =================================
+   TOMBOL SILANG MENU MODE (DITAMBAH)
+================================= */
+
+#close-mode {
+    display: block; /* DIUBAH: selalu tampil */
+
+    /* tetap di pojok kanan atas walaupun menu digulir */
+    position: sticky;
+    top: 0;
+    float: right;
+    z-index: 2;
+
+    width: 42px;
+    height: 42px;
+
+    margin: -18px -18px -24px 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #F4D6DF;
+    color: #A96880;
+
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 42px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#close-mode:hover {
+    background: #EABBCB;
+    transform: scale(1.1);
+}
+
+/* judul tidak tertimpa tombol silang */
+.mode-box h2 {
+    padding: 0 40px;
+}
+
+/* rintangan dan bintang disembunyikan di belakang menu */
+#board.di-menu .box,
+#board.di-menu .coin_sprite,
+#board.di-menu .explode {
+    visibility: hidden;
+}
+
+
+/* =================================
+   PILIHAN MODE
+================================= */
+
+.mode-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.mode-option {
+    padding: 22px 15px;
+
+    border: 3px solid transparent;
+    border-radius: 20px;
+
+    cursor: pointer;
+    transition: 0.25s;
+    user-select: none;
+}
+
+.mode-option:hover {
+    transform: translateY(-5px);
+}
+
+.mode-icon {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.mode-option h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    -webkit-text-stroke: 0;
+    margin: 5px 0;
+}
+
+.mode-option p {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.mode-label {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+
+/* =================================
+   MODE NORMAL - BIRU
+================================= */
+
+.normal-mode {
+    background: #E7F3FA;
+    color: #547E99;
+    border-color: #D2E8F5;
+}
+
+.normal-mode h3 {
+    color: #547E99;
+}
+
+.normal-mode .mode-label {
+    background: #D1E9F6;
+    color: #547E99;
+}
+
+.normal-mode.active {
+    border-color: #8DBBD4;
+    background: #D9EDF8;
+    transform: scale(1.03);
+}
+
+
+/* =================================
+   MODE TANTANGAN - PINK
+================================= */
+
+.challenge-mode {
+    background: #FCEAF0;
+    color: #B8758E;
+    border-color: #F6D6E1;
+}
+
+.challenge-mode h3 {
+    color: #B8758E;
+}
+
+.challenge-mode .mode-label {
+    background: #F7D5E1;
+    color: #B8758E;
+}
+
+.challenge-mode.active {
+    border-color: #E6A4BA;
+    background: #F9DDE7;
+    transform: scale(1.03);
+}
+
+
+/* =================================
+   PILIHAN LEVEL TANTANGAN
+================================= */
+
+#challenge-levels {
+    display: none;
+    margin-top: 25px;
+}
+
+.level-heading {
+    font-family: 'Nunito', sans-serif;
+    font-size: 21px;
+    font-weight: 900;
+    color: #71818C;
+    -webkit-text-stroke: 0;
+    margin: 0 0 5px;
+}
+
+.level-description {
+    font-size: 13px;
+    color: #89949B;
+    font-weight: 700;
+    margin: 0 0 15px;
+}
+
+
+/* =================================
+   KARTU LEVEL
+================================= */
+
+.challenge-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.challenge-option {
+    padding: 15px 10px;
+
+    border: 3px solid transparent;
+    border-radius: 16px;
+
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.challenge-option:hover {
+    transform: translateY(-4px);
+}
+
+.challenge-option .level-icon {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.challenge-option h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    -webkit-text-stroke: 0;
+    margin: 5px 0;
+}
+
+.challenge-option p {
+    font-size: 13px;
+    font-weight: 800;
+    margin: 5px 0;
+}
+
+
+/* PEMULA - MINT */
+
+.challenge-option:nth-child(1) {
+    background: #E4F4EC;
+    color: #65977B;
+}
+
+.challenge-option:nth-child(1) h3 {
+    color: #65977B;
+}
+
+.challenge-option:nth-child(1).active {
+    border-color: #91C5A7;
+    background: #D6EDDF;
+}
+
+
+/* MENENGAH - PEACH */
+
+.challenge-option:nth-child(2) {
+    background: #FFF0E5;
+    color: #C28A68;
+}
+
+.challenge-option:nth-child(2) h3 {
+    color: #C28A68;
+}
+
+.challenge-option:nth-child(2).active {
+    border-color: #E9B18D;
+    background: #FCE4D4;
+}
+
+
+/* MASTER - BIRU */
+
+.challenge-option:nth-child(3) {
+    background: #E7F0FA;
+    color: #6F91B7;
+}
+
+.challenge-option:nth-child(3) h3 {
+    color: #6F91B7;
+}
+
+.challenge-option:nth-child(3).active {
+    border-color: #9AB8DA;
+    background: #D9E8F7;
+}
+
+
+/* LEGENDA - LAVENDER */
+
+.challenge-option:nth-child(4) {
+    background: #F0EAF8;
+    color: #927DB0;
+}
+
+.challenge-option:nth-child(4) h3 {
+    color: #927DB0;
+}
+
+.challenge-option:nth-child(4).active {
+    border-color: #B5A2D2;
+    background: #E7DDF4;
+}
+
+
+/* =================================
+   TOMBOL MULAI BERMAIN
+================================= */
+
+#start-game-button {
+    display: inline-block;
+
+    margin-top: 25px;
+    padding: 13px 35px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #B5D9C7;
+    color: #426D59;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#start-game-button:hover {
+    background: #9FCBB3;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(100, 150, 120, 0.2);
+}
+
+
+/* =================================
+   HUD PROGRES TANTANGAN
+================================= */
+
+#challenge-hud {
+    display: none;
+
+    position: fixed;
+    z-index: 50;
+
+    top: 105px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 250px;
+    padding: 12px 17px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 2px solid #E5F0E9;
+    border-radius: 17px;
+
+    text-align: center;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+
+    color: #668C79;
+
+    box-shadow: 0 4px 15px rgba(80, 110, 90, 0.12);
+}
+
+.progress-track {
+    width: 100%;
+    height: 13px;
+
+    margin: 8px 0;
+
+    background: #E6EEE9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#challenge-progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #A9D7BE,
+        #B8DCEB,
+        #F4C9D8
+    );
+
+    border-radius: 20px;
+    /* DIHAPUS: transition width, membuat bar macet saat diulang */
+}
+
+#challenge-progress-text {
+    font-size: 13px;
+    color: #82978A;
+}
+
+
+/* =================================
+   NOTIFIKASI TANTANGAN SELESAI
+================================= */
+
+#challenge-notice {
+    display: none;
+
+    position: fixed;
+    z-index: 600;
+
+    top: 35%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 85%;
+    max-width: 380px;
+
+    padding: 25px;
+
+    background: #E9F6EF;
+    border: 3px solid #B9DDC8;
+    border-radius: 22px;
+
+    color: #628C73;
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(80, 120, 90, 0.18);
+}
+
+.notice-icon {
+    font-size: 45px;
+    margin-bottom: 5px;
+}
+
+#challenge-notice h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 23px;
+    color: #628C73;
+    margin: 0 0 8px;
+}
+
+#challenge-notice p {
+    font-size: 14px;
+    font-weight: 700;
+    color: #7B9A86;
+    margin: 0;
+}
+
+
+/* =================================
+   GAME OVER
+================================= */
+
+#game-over {
+    display: none;
+
+    position: fixed;
+    z-index: 100;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 300px;
+    padding: 25px;
+
+    background: rgba(255, 250, 248, 0.97);
+
+    border: 3px solid #F4DFE5;
+    border-radius: 22px;
+
+    box-shadow: 0 8px 25px rgba(80, 70, 80, 0.18);
+
+    text-align: center;
+}
+
+#game-over h2 {
+    color: #C17F98;
+    margin: 0 0 15px;
+}
+
+#game-over p {
+    color: #7F777A;
+    font-weight: 800;
+}
+
+
+/* =================================
+   TOMBOL RETRY
+================================= */
+
+#retry-button {
+    padding: 10px 25px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+
+    background: #B9DDCB;
+    color: #527B65;
+
+    border: none;
+    border-radius: 25px;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#retry-button:hover {
+    background: #A1CFB7;
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   TOMBOL KARAKTER
+================================= */
+
+#character-button {
+    display: block;
+
+    margin: 12px auto 0;
+    padding: 10px 25px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+
+    background: #D9C9ED;
+    color: #76618F;
+
+    border: none;
+    border-radius: 25px;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#character-button:hover {
+    background: #C8B4E3;
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   TOMBOL GANTI MODE (DITAMBAH)
+================================= */
+
+#menu-button {
+    display: block;
+
+    margin: 12px auto 0;
+    padding: 10px 25px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+
+    background: #CDE3F2;
+    color: #547E99;
+
+    border: none;
+    border-radius: 25px;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#menu-button:hover {
+    background: #B7D6EC;
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   SKOR TERTINGGI (DITAMBAH)
+================================= */
+
+.menu-high-score {
+    display: inline-block;
+
+    margin: -12px 0 18px;
+    padding: 6px 18px;
+
+    background: #FFF4D6;
+    color: #9A7424;
+
+    border-radius: 20px;
+
+    font-weight: 900;
+    font-size: 14px;
+}
+
+#game-over p {
+    margin: 6px 0;
+}
+
+#new-record {
+    display: none;
+
+    margin: 0 0 10px;
+
+    color: #D58A1F;
+    font-weight: 900;
+}
+
+
+/* =================================
+   PAUSE (DITAMBAH)
+================================= */
+
+#pause-button {
+    display: none;
+
+    position: fixed;
+    z-index: 60;
+
+    top: 100px;
+    right: 22px;
+
+    width: 46px;
+    height: 46px;
+
+    background: rgba(255, 255, 255, 0.94);
+    color: #547E99;
+
+    border: 2px solid #D2E8F5;
+    border-radius: 50%;
+
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#pause-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(40, 50, 70, 0.35);
+}
+
+.pause-box {
+    width: 280px;
+    padding: 25px;
+
+    background: #FFFAFC;
+
+    border: 3px solid #F3DFE7;
+    border-radius: 22px;
+
+    text-align: center;
+}
+
+.pause-box h2 {
+    margin: 0 0 10px;
+    color: #607D91;
+}
+
+.pause-box button {
+    display: block;
+
+    width: 170px;
+    margin: 12px auto 0;
+    padding: 10px;
+
+    border: none;
+    border-radius: 25px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.btn-lanjut { background: #B9DDCB; color: #527B65; }
+.btn-ulang  { background: #D9C9ED; color: #76618F; }
+.btn-menu   { background: #CDE3F2; color: #547E99; }
+
+/* Semua animasi berhenti saat pause */
+#board.dijeda * {
+    animation-play-state: paused !important;
+}
+
+
+/* =================================
+   KELELAWAR TERBANG (DITAMBAH)
+================================= */
+
+/* DIUBAH: kelelawar dari file gambar */
+.box.bat {
+    width: 122px;
+    height: 82px;
+
+    background-image: none;
+}
+
+.gambar-kelelawar {
+    width: 100%;
+    height: 100%;
+
+    background-image: url('images/obstacle/kelelawar_1.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    /* kepakan sayap + melayang */
+    animation:
+        kepak 0.36s steps(1) infinite,
+        melayang 0.36s ease-in-out infinite alternate;
+}
+
+/* Pergantian gambar sayap */
+@keyframes kepak {
+    0% { background-image: url('images/obstacle/kelelawar_1.png'); }
+    17% { background-image: url('images/obstacle/kelelawar_2.png'); }
+    33% { background-image: url('images/obstacle/kelelawar_3.png'); }
+    50% { background-image: url('images/obstacle/kelelawar_4.png'); }
+    67% { background-image: url('images/obstacle/kelelawar_3.png'); }
+    83% { background-image: url('images/obstacle/kelelawar_2.png'); }
+    100% { background-image: url('images/obstacle/kelelawar_1.png'); }
+}
+
+/* Badan condong ke arah terbang */
+@keyframes melayang {
+    from { transform: translateY(3px) rotate(-10deg); }
+    to   { transform: translateY(-4px) rotate(-5deg); }
+}
+
+
+/* =================================
+   EFEK ANGIN (DARI KODE)
+================================= */
+
+.angin span {
+    position: absolute;
+
+    left: 76%;
+    height: 5px;
+
+    border-radius: 4px;
+
+    background: linear-gradient(90deg, white, rgba(255, 255, 255, 0));
+    filter: drop-shadow(0 0 2px rgba(60, 100, 150, 0.9));
+
+    opacity: 0;
+    animation: angin 0.45s linear infinite;
+}
+
+/* posisi, panjang, dan jeda tiap garis */
+.angin span:nth-child(1) {
+    top: 46%;
+    width: 42px;
+}
+
+.angin span:nth-child(2) {
+    top: 63%;
+    width: 32px;
+    animation-delay: 0.15s;
+}
+
+.angin span:nth-child(3) {
+    top: 79%;
+    width: 22px;
+    animation-delay: 0.3s;
+}
+
+@keyframes angin {
+    0%   { transform: translateX(0);    opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: translateX(34px); opacity: 0; }
+}
+
+
+/* =================================
+   EFEK LEDAKAN
+================================= */
+
+@keyframes explode {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: -1536px 0; /* DIUBAH: 12 frame x 128px */
+    }
+}
+
+.explode {
+    display: block;
+
+    width: 128px;
+    height: 164px;
+
+    position: absolute;
+
+    /* DIHAPUS: margin-bottom 55px yang membuat ledakan naik */
+
+    background-image: url('images/effect/explode.png');
+    background-repeat: no-repeat;
+    background-color: transparent;
+
+    animation: explode 0.8s steps(12) forwards; /* DIUBAH: sebelumnya 1s */
+
+    transform: scale(1.4); /* DIUBAH: sebelumnya 2, atur ukuran ledakan di sini */
+
+    pointer-events: none;
+    z-index: 6;
+}
+
+
+/* =================================
+   PANEL PILIH KARAKTER
+================================= */
+
+/* DIUBAH: panel lebih lebar agar semua karakter terlihat */
+#character-panel {
+    display: none;
+
+    position: fixed;
+    z-index: 550; /* DIUBAH: di atas layar pembuka */
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 92%;
+    max-width: 620px;
+
+    max-height: 95vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 20px;
+
+    background: #FFFAFC;
+
+    border: 3px solid #F3DFE7;
+    border-radius: 22px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(80, 70, 80, 0.2);
+}
+
+#character-panel h2 {
+    color: #B8758E;
+    -webkit-text-stroke: 0;
+    margin: 0 50px 15px; /* DIUBAH: judul tidak tertimpa tombol × */
+}
+
+
+/* =================================
+   DAFTAR KARAKTER
+================================= */
+
+/* DIUBAH: 4 karakter berjejer dalam satu baris */
+.character-list {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.character-option {
+    width: 100%;
+    padding: 10px 5px;
+
+    border: 3px solid transparent;
+    border-radius: 15px;
+
+    background: #F5F5F5;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.character-option:hover {
+    transform: translateY(-4px);
+}
+
+.character-option img {
+    width: 100%;      /* DIUBAH: gambar mengikuti lebar kartu */
+    max-width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.character-option span {
+    display: block;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+
+    margin-top: 5px;
+}
+
+
+/* =================================
+   WARNA KARAKTER TERPILIH
+================================= */
+
+.character-option.active {
+    transform: scale(1.05);
+}
+
+/* RUBAH */
+.character-option:nth-child(1).active {
+    border: 3px solid #F4A340;
+    background: #FFF0DC;
+}
+
+/* PANDA */
+.character-option:nth-child(2).active {
+    border: 3px solid #777782;
+    background: #EEEEF2;
+}
+
+/* KUCING */
+.character-option:nth-child(3).active {
+    border: 3px solid #A18AD9;
+    background: #EEE9FF;
+}
+
+/* KELINCI */
+.character-option:nth-child(4).active {
+    border: 3px solid #E99BB5;
+    background: #FFF0F4;
+}
+
+
+/* =================================
+   TOMBOL PANEL KARAKTER
+================================= */
+
+#character-panel button {
+    margin: 20px 5px 0;
+    padding: 10px 18px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+
+    border: none;
+    border-radius: 25px;
+
+    background: #E8C9D7;
+    color: #945D75;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#character-panel button:hover {
+    background: #DDB2C5;
+}
+
+
+/* =================================
+   TOMBOL CLOSE KARAKTER
+================================= */
+
+/* DIUBAH: selector diperkuat agar posisi tombol × pas di pojok */
+#character-panel #close-character {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #F4D6DF;
+    color: #A96880;
+
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#character-panel #close-character:hover {
+    background: #EABBCB;
+    transform: scale(1.1);
+}
+
+
+/* =================================
+   LAYAR PEMBUKA (DITAMBAH)
+================================= */
+
+/* skor, nyawa, bintang, dan hewan disembunyikan dulu */
+#board.di-awal #header h3,
+#board.di-awal #hewan {
+    visibility: hidden;
+}
+
+#start-screen {
+    display: flex;
+
+    position: fixed;
+    inset: 0;
+    z-index: 450;
+
+    flex-direction: column;
+    align-items: center;
+
+    padding: 90px 15px 15px;
+    overflow-y: auto;
+}
+
+.start-box {
+    width: 100%;
+    max-width: 560px;
+
+    /* kotak berada di tengah layar */
+    margin: auto 0;
+    padding: 22px;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    border: 3px solid white;
+    border-radius: 28px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 35px rgba(50, 60, 80, 0.2);
+}
+
+.start-box h1 {
+    margin: 0;
+
+    font-family: 'Bungee', sans-serif;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.2;
+
+    color: #C17F98;
+}
+
+.start-slogan {
+    margin: 4px 0 10px;
+
+    color: #71818C;
+    font-weight: 800;
+}
+
+.daftar-hewan {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 14px;
+}
+
+.hewan-awal {
+    width: 90px;
+    height: 90px;
+
+    border-radius: 20px;
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+/* hewan yang sedang dipilih */
+.hewan-awal.dipilih {
+    background-color: #FFF4D6;
+    box-shadow: 0 0 0 3px #F2C96B;
+}
+
+.hewan-awal[data-nama="rubah"] {
+    background-image: url('images/hewan/imut_1.png');
+    animation: lari 0.3s steps(1) infinite;
+}
+
+.hewan-awal[data-nama="panda"] {
+    background-image: url('images/hewan/panda_1.png');
+    animation: lari-panda 0.3s steps(1) infinite;
+}
+
+.hewan-awal[data-nama="kucing"] {
+    background-image: url('images/hewan/kucing_1.png');
+    animation: lari-kucing 0.3s steps(1) infinite;
+}
+
+.hewan-awal[data-nama="kelinci"] {
+    background-image: url('images/hewan/kelinci_1.png');
+    animation: lari-kelinci 0.3s steps(1) infinite;
+}
+
+#play-button,
+.start-tombol button {
+    border: none;
+    border-radius: 30px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#play-button {
+    padding: 12px 60px;
+
+    background: #B5D9C7;
+    color: #426D59;
+
+    font-size: 20px;
+}
+
+.start-tombol {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    margin: 12px 0;
+}
+
+.start-tombol button {
+    padding: 9px 22px;
+    font-size: 15px;
+}
+
+.btn-karakter { background: #D9C9ED; color: #76618F; }
+.btn-cara     { background: #CDE3F2; color: #547E99; }
+
+#play-button:hover,
+.start-tombol button:hover {
+    transform: translateY(-3px);
+}
+
+.start-box .menu-high-score {
+    margin: 0;
+}
+
+
+/* =================================
+   PANEL CARA MAIN (DITAMBAH)
+================================= */
+
+#howto-panel {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 550;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    background: rgba(40, 50, 70, 0.35);
+}
+
+.howto-box {
+    width: 100%;
+    max-width: 420px;
+    max-height: 100%;
+    overflow-y: auto;
+
+    padding: 20px 25px;
+
+    background: #FFFAFC;
+
+    border: 3px solid #F3DFE7;
+    border-radius: 22px;
+
+    text-align: center;
+}
+
+.howto-box h2 {
+    margin: 0 0 8px;
+    color: #607D91;
+}
+
+.howto-box ul {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+    text-align: left;
+
+    color: #5F6B73;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.howto-box button {
+    margin-top: 12px;
+    padding: 10px 30px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: #B9DDCB;
+    color: #527B65;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+/* layar yang pendek */
+@media (max-height: 560px) {
+
+    .start-box { padding: 12px; }
+    .start-box h1 { font-size: 26px; }
+    .start-slogan { margin: 2px 0 6px; }
+    .daftar-hewan { margin-bottom: 8px; }
+    .hewan-awal { width: 70px; height: 70px; }
+    #play-button { padding: 9px 50px; font-size: 18px; }
+    .start-tombol { margin: 8px 0; }
+}
+
+
+/* =================================
+   LAYAR MENANG (DITAMBAH)
+================================= */
+
+#win-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 320;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    background: rgba(40, 50, 70, 0.3);
+}
+
+.win-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 340px;
+    max-height: 100%;
+    overflow-y: auto;
+
+    padding: 18px 22px;
+
+    background: #FFFDF6;
+
+    border: 3px solid #F2C96B;
+    border-radius: 24px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 35px rgba(80, 70, 40, 0.25);
+}
+
+.win-icon {
+    font-size: 46px;
+    line-height: 1.2;
+}
+
+.win-box h2 {
+    margin: 0;
+    color: #C28A1F;
+    font-size: 30px;
+}
+
+.win-box p {
+    margin: 6px 0 10px;
+    color: #71818C;
+    font-weight: 800;
+}
+
+.win-info {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+
+    color: #5F6B73;
+    font-weight: 800;
+}
+
+.win-box button {
+    display: block;
+
+    width: 200px;
+    margin: 10px auto 0;
+    padding: 9px;
+
+    border: none;
+    border-radius: 25px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+#next-level-button {
+    background: #B9DDCB;
+    color: #527B65;
+}
+
+/* rintangan dan bintang disembunyikan saat menang */
+#board.menang .box,
+#board.menang .coin_sprite {
+    visibility: hidden;
+}
+
+/* DITAMBAH: konfeti tetap jatuh walaupun permainan dijeda */
+#board.dijeda #konfeti span {
+    animation-play-state: running !important;
+}
+
+/* konfeti berjatuhan */
+#konfeti {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#konfeti span {
+    position: absolute;
+    top: -20px;
+
+    width: 9px;
+    height: 15px;
+
+    border-radius: 2px;
+
+    animation: jatuh linear infinite;
+}
+
+@keyframes jatuh {
+    from { transform: translateY(0) rotate(0deg); }
+    to   { transform: translateY(105vh) rotate(720deg); }
+}
+
+
+/* =================================
+   PESAN BONUS NYAWA (DITAMBAH)
+================================= */
+
+.pesan-bonus {
+    position: fixed;
+    z-index: 70;
+
+    top: 42%;
+    left: 50%;
+
+    padding: 10px 22px;
+
+    background: white;
+    color: #D1567A;
+
+    border: 3px solid #F6C6D5;
+    border-radius: 30px;
+
+    font-weight: 900;
+    font-size: 20px;
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    animation: bonus 1.5s ease-out forwards;
+}
+
+@keyframes bonus {
+    0%   { transform: translate(-50%, 20px) scale(0.6); opacity: 0; }
+    20%  { transform: translate(-50%, 0) scale(1.1);    opacity: 1; }
+    75%  { transform: translate(-50%, -10px) scale(1);  opacity: 1; }
+    100% { transform: translate(-50%, -40px) scale(1);  opacity: 0; }
+}
+
+
+/* =================================
+   TOMBOL SUARA (DITAMBAH)
+================================= */
+
+#sound-button {
+    position: fixed;
+    z-index: 560;
+
+    left: 8px;
+    bottom: 8px;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 2px solid #D2E8F5;
+    border-radius: 50%;
+
+    font-size: 19px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   RESPONSIVE HP
+================================= */
+
+@media (max-width: 600px) {
+
+    .mode-box {
+        padding: 20px 15px;
+    }
+
+    .mode-box h2 {
+        font-size: 27px;
+    }
+
+    .mode-list {
+        gap: 10px;
+    }
+
+    .mode-option {
+        padding: 15px 8px;
+    }
+
+    .mode-option h3 {
+        font-size: 16px;
+    }
+
+    .mode-option p {
+        font-size: 11px;
+    }
+
+    .mode-icon {
+        font-size: 32px;
+    }
+
+    .challenge-list {
+        gap: 8px;
+    }
+
+    .challenge-option {
+        padding: 12px 5px;
+    }
+
+    #header h3 {
+        font-size: 13px;
+        margin: 12px 5px;
+    }
+
+    #header h5 {
+        display: none;
+    }
+
+    #challenge-hud {
+        top: 65px;
+        width: 210px;
+    }
+
+    #character-panel {
+        width: 92%;
+        padding: 15px 10px;
+    }
+
+    /* DIUBAH: di layar sempit jadi 2 baris x 2 kolom */
+    .character-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .character-option img {
+        height: 70px;
+    }
+
+    #character-panel button {
+        margin-top: 12px;
+    }
+
+    #game-over {
+        width: 280px;
+    }
+
+    #hewan {
+        width: 90px;
+        height: 90px;
+        left: 25px;
+    }
+
+    /* DITAMBAH: layar pembuka di HP */
+    #start-screen { padding-top: 15px; }
+    .start-box h1 { font-size: 26px; }
+    .daftar-hewan { gap: 6px; }
+    .hewan-awal { width: 64px; height: 64px; }
+}
+
+/* =================================
+   KEDIP PUTIH SAAT KENA (DITAMBAH)
+================================= */
+
+#kilat-kena {
+    position: fixed;
+    inset: 0;
+    z-index: 90; /* di bawah kotak Game Over */
+
+    opacity: 0;
+    pointer-events: none;
+
+    /* putih krem di tepi, tengah tetap bening */
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 250, 238, 0.15) 35%,
+        rgba(255, 250, 238, 0.55) 70%,
+        rgba(255, 250, 238, 0.95) 100%
+    );
+}
+
+
+/* =================================
+   TULISAN NYARIS DAN POIN (DITAMBAH)
+================================= */
+
+.popup-skor {
+    position: fixed;
+    z-index: 75;
+
+    transform: translateX(-50%);
+
+    font-family: 'Bungee', sans-serif;
+    font-size: 20px;
+    text-align: center;
+    white-space: nowrap;
+
+    color: white;
+    -webkit-text-stroke: 1px #b8325a;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+
+    pointer-events: none;
+
+    animation: popup-naik 1s ease-out forwards;
+}
+
+.popup-skor.nyaris {
+    color: #fff3a0;
+    -webkit-text-stroke: 1px #c26a00;
+}
+
+.popup-skor.perisai {
+    color: #c8f7ff;
+    -webkit-text-stroke: 1px #2178a8;
+}
+
+.popup-skor small {
+    display: block;
+    font-size: 13px;
+}
+
+@keyframes popup-naik {
+    0%   { transform: translate(-50%, 10px) scale(0.7); opacity: 0; }
+    20%  { transform: translate(-50%, 0) scale(1.1);    opacity: 1; }
+    100% { transform: translate(-50%, -60px) scale(1);  opacity: 0; }
+}
+
+
+/* =================================
+   RINTANGAN KHAS TIAP MUSIM (MENGGANTIKAN BATU RUNCING)
+================================= */
+
+/* gambar: images/obstacle/NAMA-obstacle.png
+   ukuran 60 x 75 piksel (atau 120 x 150 supaya tajam) */
+.box.musim {
+    width: 60px;
+    height: 75px;
+}
+
+.box.musim-semi   { background-image: url('images/obstacle/semi-obstacle.png'); }
+.box.musim-gugur  { background-image: url('images/obstacle/gugur-obstacle.png'); }
+.box.musim-dingin { background-image: url('images/obstacle/dingin-obstacle.png'); }
+.box.musim-gurun  { background-image: url('images/obstacle/gurun-obstacle.png'); }
+.box.musim-senja  { background-image: url('images/obstacle/senja-obstacle.png'); }
+.box.musim-malam  { background-image: url('images/obstacle/malam-obstacle.png'); }
+
+
+/* =================================
+   PERISAI (MENGGANTIKAN MODE SUPER)
+================================= */
+
+/* gambar: images/item/perisai.png, ukuran 50 x 50 piksel
+   (atau 100 x 100 supaya tajam) */
+.item-perisai {
+    position: absolute;
+
+    width: 50px;
+    height: 50px;
+
+    margin: 0;
+
+    background-image: url('images/item/perisai.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+    z-index: 4;
+
+    animation: melayang-item 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes melayang-item {
+    from { transform: translateY(-5px); }
+    to   { transform: translateY(5px); }
+}
+
+/* gambar: images/item/perisai-aktif.png, gelembung di sekeliling hewan,
+   persegi (contoh 160 x 160 piksel, atau 320 x 320 supaya tajam) */
+.perisai-hewan {
+    position: absolute;
+    inset: -22%;
+
+    background-image: url('images/item/perisai-aktif.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+}
+
+/* item disembunyikan di belakang menu dan saat menang */
+#board.di-menu .item-perisai,
+#board.menang .item-perisai {
+    visibility: hidden;
+}
+
+
+/* =================================
+   PENGATURAN TAMBAHAN (DITAMBAH)
+================================= */
+
+#extra-options {
+    margin-top: 25px;
+}
+
+.extra-heading {
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    color: #71818C;
+    -webkit-text-stroke: 0;
+    margin: 0 0 10px;
+}
+
+.extra-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.extra-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 14px;
+
+    background: #F4F6F8;
+    border: 3px solid #E3E8EC;
+    border-radius: 18px;
+
+    text-align: left;
+    cursor: pointer;
+    transition: 0.25s;
+    user-select: none;
+}
+
+.extra-option:hover {
+    transform: translateY(-3px);
+}
+
+.extra-icon {
+    font-size: 26px;
+}
+
+.extra-text {
+    flex: 1;
+    font-family: 'Nunito', sans-serif;
+    color: #71818C;
+}
+
+.extra-text b {
+    display: block;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.extra-text small {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+/* Saklar kecil di kanan */
+.extra-switch {
+    position: relative;
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 22px;
+
+    background: #D5DCE1;
+    border-radius: 20px;
+
+    transition: 0.25s;
+}
+
+.extra-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 16px;
+    height: 16px;
+
+    background: white;
+    border-radius: 50%;
+
+    transition: 0.25s;
+}
+
+.extra-option.active {
+    background: #E4F3EB;
+    border-color: #9FCBB3;
+}
+
+.extra-option.active .extra-text {
+    color: #426D59;
+}
+
+.extra-option.active .extra-switch {
+    background: #7FB99A;
+}
+
+.extra-option.active .extra-switch::after {
+    left: 19px;
+}
+
+@media (max-width: 600px) {
+
+    .extra-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+
+/* =================================
+   MISI KHUSUS (DITAMBAH)
+================================= */
+
+#misi-list {
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.misi-option {
+    padding: 12px 8px;
+
+    background: #F3EEFA;
+    border: 3px solid transparent;
+    border-radius: 16px;
+
+    color: #8670A8;
+    font-family: 'Nunito', sans-serif;
+
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.misi-option:hover {
+    transform: translateY(-3px);
+}
+
+.misi-option.active {
+    background: #E8DFF6;
+    border-color: #B9A5DB;
+}
+
+.misi-icon {
+    display: block;
+    font-size: 26px;
+    margin-bottom: 3px;
+}
+
+.misi-option h4 {
+    font-size: 14px;
+    font-weight: 900;
+    margin: 3px 0;
+}
+
+.misi-option p {
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 3px 0 0;
+}
+
+#misi-hud {
+    display: none;
+
+    position: fixed;
+    z-index: 50;
+
+    top: 105px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 250px;
+    padding: 12px 17px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 2px solid #E4DBF2;
+    border-radius: 17px;
+
+    text-align: center;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+
+    color: #8670A8;
+
+    box-shadow: 0 4px 15px rgba(110, 90, 140, 0.12);
+}
+
+#misi-hud.di-bawah {
+    top: 205px;
+}
+
+#misi-progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(90deg, #C9B8E8, #F4C9D8);
+    border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+
+    #misi-list {
+        grid-template-columns: 1fr;
+    }
+
+    #misi-hud {
+        top: 65px;
+        width: 210px;
+    }
+
+    #misi-hud.di-bawah {
+        top: 160px;
+    }
+}
+
+
+/* =================================
+   TOKO BINTANG (DITAMBAH)
+================================= */
+
+.start-pill-baris {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-toko { background: #FFE9B0; color: #9A7424; }
+
+.start-tombol {
+    flex-wrap: wrap;
+}
+
+.saldo-pill {
+    display: inline-block;
+
+    margin: 0 0 12px;
+    padding: 6px 18px;
+
+    background: #FFF4D6;
+    color: #9A7424;
+
+    border-radius: 20px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+}
+
+.pesan-toko {
+    min-height: 20px;
+    margin-top: 12px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+}
+
+.pesan-toko.ok    { color: #4F8A69; }
+.pesan-toko.gagal { color: #C0617D; }
+
+.catatan-karakter {
+    margin: 12px 0 0;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+
+    color: #A88C99;
+}
+
+/* kartu karakter yang masih terkunci */
+.character-option {
+    position: relative;
+}
+
+.character-option.terkunci img {
+    filter: grayscale(1) brightness(0.8);
+    opacity: 0.55;
+}
+
+.harga-karakter {
+    margin-top: 4px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 12px;
+
+    color: #9A7424;
+}
+
+/* panel toko */
+#toko-panel {
+    display: none;
+
+    position: fixed;
+    z-index: 560;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 92%;
+    max-width: 620px;
+
+    max-height: 95vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 20px;
+
+    background: #FFFDF5;
+
+    border: 3px solid #F5E6B8;
+    border-radius: 22px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(80, 70, 80, 0.2);
+}
+
+#toko-panel h2 {
+    color: #B8923A;
+    -webkit-text-stroke: 0;
+    margin: 0 50px 12px;
+}
+
+.toko-judul {
+    margin: 14px 0 8px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+
+    color: #8E7A4A;
+}
+
+.toko-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+}
+
+.toko-item {
+    padding: 10px 6px;
+
+    background: #F7F4EA;
+    border: 3px solid transparent;
+    border-radius: 15px;
+
+    font-family: 'Nunito', sans-serif;
+
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.toko-item:hover {
+    transform: translateY(-3px);
+}
+
+.toko-item img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.toko-emoji {
+    height: 64px;
+    line-height: 64px;
+    font-size: 38px;
+}
+
+.toko-item b {
+    display: block;
+    margin-top: 4px;
+
+    font-size: 13px;
+    font-weight: 900;
+
+    color: #7A6A44;
+}
+
+.toko-status {
+    display: inline-block;
+
+    margin-top: 5px;
+    padding: 3px 10px;
+
+    background: #E8F3EC;
+    color: #4F8A69;
+
+    border-radius: 12px;
+
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.toko-item.belum .toko-status {
+    background: #FFF0C9;
+    color: #9A7424;
+}
+
+.toko-item.dipakai {
+    background: #E4F3EB;
+    border-color: #9FCBB3;
+}
+
+#toko-panel #close-toko {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #F7E7B6;
+    color: #9A7424;
+
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#toko-panel #close-toko:hover {
+    background: #EFD58C;
+    transform: scale(1.1);
+}
+
+#toko-panel .toko-kembali {
+    margin: 14px 5px 0;
+    padding: 10px 22px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: #F7E7B6;
+    color: #9A7424;
+
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+    .harga-karakter {
+        font-size: 10px;
+    }
+
+    .toko-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =================================
+   PESAN PUTAR HP KE LANDSCAPE
+================================= */
+
+#putar-layar {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background: #FFFAFC;
+    color: #607D91;
+
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+}
+
+#putar-layar h2 {
+    margin: 10px 0 6px;
+    font-size: 30px;
+}
+
+#putar-layar p {
+    margin: 0;
+    font-weight: 800;
+    color: #71818C;
+}
+
+.putar-ikon {
+    font-size: 64px;
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+    #putar-layar { display: flex; }
+}
