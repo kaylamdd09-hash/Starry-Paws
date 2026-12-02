@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Starry Paws</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- DIUBAH: class di-awal menyembunyikan skor dan hewan -->
+    <div id="board" class="di-awal" style="background-position: 0px;">
+
+        <!-- =================================
+             LAYAR PEMBUKA (DITAMBAH)
+        ================================== -->
+
+        <div id="start-screen">
+
+            <div class="start-box">
+
+                <h1>Starry Paws</h1>
+
+                <p class="start-slogan">
+                    Lari, lompat, dan kumpulkan bintang!
+                </p>
+
+                <div class="daftar-hewan">
+                    <div class="hewan-awal" data-nama="rubah"></div>
+                    <div class="hewan-awal" data-nama="panda"></div>
+                    <div class="hewan-awal" data-nama="kucing"></div>
+                    <div class="hewan-awal" data-nama="kelinci"></div>
+                </div>
+
+                <button id="play-button" onclick="bukaMenuMode()">
+                    ▶ Main
+                </button>
+
+                <div class="start-tombol">
+
+                    <button class="btn-karakter" onclick="showCharacter()">
+                        Karakter
+                    </button>
+
+                    <button class="btn-toko" onclick="bukaToko()">
+                        ⭐ Toko
+                    </button>
+
+                    <button class="btn-cara" onclick="bukaCaraMain()">
+                        Cara Main
+                    </button>
+
+                </div>
+
+                <div class="start-pill-baris">
+
+                    <div class="menu-high-score">
+                        🏅 Skor Tertinggi:
+                        <span id="start_high_score">0</span>
+                    </div>
+
+                    <div class="menu-high-score">
+                        ⭐ Bintangmu:
+                        <span class="saldo-bintang">0</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             PANEL CARA MAIN (DITAMBAH)
+        ================================== -->
+
+        <div id="howto-panel">
+
+            <div class="howto-box">
+
+                <h2>Cara Main</h2>
+
+                <!-- DIUBAH: aturan disesuaikan dengan fitur terbaru -->
+                <ul>
+                    <li>⬆️ <b>Spasi</b> atau klik layar untuk melompat</li>
+                    <li>📦 Lompati <b>kotak bom</b></li>
+                    <li>🦇 Kelelawar <b>rendah</b> harus dilompati</li>
+                    <li>🦇 Kelelawar <b>tinggi</b>, jangan melompat</li>
+                    <li>❤️ Punya <b>3 nyawa</b> (hanya <b>1</b> kalau Nyawa Tunggal aktif), kalau habis Game Over</li>
+                    <li>🛒 Bintang yang kamu kumpulkan <b>tersimpan</b>. Tukar di <b>Toko</b> atau buka karakter baru di menu <b>Karakter</b></li>
+                    <li>⭐ Setiap <b>30 bintang</b> = +1 nyawa (maksimal 3, tidak berlaku di Nyawa Tunggal)</li>
+                    <li>🎯 <b>Misi Khusus</b> (opsional di menu):
+                        <small style="display: block; line-height: 1.5; padding-left: 24px;">
+                            🔥 Nekat Bertahan: 2.000 m dengan 1 nyawa<br>
+                            🛡️ Si Anti Tabrakan: 10 rintangan tanpa kehilangan nyawa<br>
+                            👑 Sang Penakluk: 20 rintangan dalam satu permainan
+                        </small>
+                    </li>
+                    <li>🎮 <b>Mode Normal</b>: main bebas, kejar skor tertinggi</li>
+                    <li>
+                        🏆 <b>Mode Tantangan</b>: capai target untuk menang
+                        <small style="display: block; line-height: 1.5; padding-left: 24px;">
+                            Pemula 3.000 · Menengah 7.000<br>
+                            Master 12.000 · Legenda 20.000
+                        </small>
+                    </li>
+                    <!-- DITAMBAH: fitur baru -->
+                    <li>🛡️ Ambil <b>perisai</b> yang melayang tinggi (lompat!): menahan 1 tabrakan</li>
+                    <li>🍂 Tiap musim punya <b>rintangan khas</b>, lompati seperti biasa</li>
+                    <li>😮 Lolos tipis dari rintangan = <b>Nyaris!</b> dapat poin dan kombo</li>
+                    <li>⏸️ Tombol <b>⏸</b>, <b>P</b>, atau <b>Esc</b> untuk jeda</li>
+                    <li>🔊 Tombol <b>🔊</b> atau <b>M</b> untuk mematikan suara</li>
+                </ul>
+
+                <button onclick="tutupCaraMain()">
+                    Mengerti
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             MENU PILIH MODE PERMAINAN
+        ================================== -->
+
+        <div id="mode-menu">
+
+            <div class="mode-box">
+
+                <!-- DITAMBAH: TOMBOL SILANG -->
+                <button id="close-mode"
+                        onclick="closeModeMenu()"
+                        title="Batal">
+
+                    ×
+
+                </button>
+
+                <h2>Pilih Mode Permainan</h2>
+
+                <p class="mode-description">
+                    Tentukan cara bermain yang kamu inginkan!
+                </p>
+
+                <!-- DITAMBAH: skor tertinggi di menu -->
+                <div class="menu-high-score">
+                    🏅 Skor Tertinggi:
+                    <span id="menu_high_score">0</span>
+                </div>
+
+                <div class="mode-list">
+
+                    <!-- MODE NORMAL -->
+                    <div class="mode-option normal-mode active"
+                         onclick="selectMode('normal', event)">
+
+                        <div class="mode-icon">🎮</div>
+
+                        <h3>Mode Normal</h3>
+
+                        <p>
+                            Bermain bebas dan kejar skor tertinggi.
+                        </p>
+
+                        <span class="mode-label">Free Play</span>
+
+                    </div>
+
+                    <!-- MODE TANTANGAN -->
+                    <div class="mode-option challenge-mode"
+                         onclick="selectMode('challenge', event)">
+
+                        <div class="mode-icon">🏆</div>
+
+                        <h3>Mode Tantangan</h3>
+
+                        <p>
+                            Selesaikan target skor untuk memenangkan tantangan.
+                        </p>
+
+                        <span class="mode-label">Challenge</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     PILIH LEVEL TANTANGAN
+                ================================== -->
+
+                <div id="challenge-levels">
+
+                    <h3 class="level-heading">
+                        Pilih Target Skor
+                    </h3>
+
+                    <p class="level-description">
+                        Seberapa jauh kamu bisa bertahan?
+                    </p>
+
+                    <div class="challenge-list">
+
+                        <!-- PEMULA -->
+                        <div class="challenge-option"
+                             onclick="selectChallenge('pemula', event)">
+
+                            <span class="level-icon">🥉</span>
+
+                            <h3>Pemula</h3>
+
+                            <p>3.000 Poin</p>
+
+                        </div>
+
+                        <!-- MENENGAH -->
+                        <div class="challenge-option"
+                             onclick="selectChallenge('menengah', event)">
+
+                            <span class="level-icon">🥈</span>
+
+                            <h3>Menengah</h3>
+
+                            <p>7.000 Poin</p>
+
+                        </div>
+
+                        <!-- MASTER -->
+                        <div class="challenge-option"
+                             onclick="selectChallenge('master', event)">
+
+                            <span class="level-icon">🥇</span>
+
+                            <h3>Master</h3>
+
+                            <p>12.000 Poin</p>
+
+                        </div>
+
+                        <!-- LEGENDA -->
+                        <div class="challenge-option"
+                             onclick="selectChallenge('legenda', event)">
+
+                            <span class="level-icon">🏆</span>
+
+                            <h3>Legenda</h3>
+
+                            <p>20.000 Poin</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     PENGATURAN TAMBAHAN (DITAMBAH)
+                     berlaku untuk Mode Normal dan Tantangan
+                ================================== -->
+
+                <div id="extra-options">
+
+                    <h3 class="extra-heading">Pengaturan Tambahan</h3>
+
+                    <div class="extra-list">
+
+                        <div class="extra-option" id="opt-nyawa"
+                             onclick="toggleOpsi('nyawa', event)">
+
+                            <span class="extra-icon">☝️</span>
+
+                            <div class="extra-text">
+                                <b>Nyawa Tunggal</b>
+                                <small>Cuma 1 nyawa, sekali kena langsung Game Over</small>
+                            </div>
+
+                            <span class="extra-switch"></span>
+
+                        </div>
+
+                        <div class="extra-option" id="opt-misi"
+                             onclick="toggleOpsi('misi', event)">
+
+                            <span class="extra-icon">🎯</span>
+
+                            <div class="extra-text">
+                                <b>Misi Khusus</b>
+                                <small>Selesaikan misi untuk menang</small>
+                            </div>
+
+                            <span class="extra-switch"></span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PILIHAN MISI (muncul kalau Misi Khusus aktif) -->
+                    <div id="misi-list">
+
+                        <div class="misi-option active"
+                             onclick="pilihMisi('nekat', event)">
+                            <span class="misi-icon">🔥</span>
+                            <h4>Nekat Bertahan</h4>
+                            <p>Bertahan 2.000 m dengan 1 nyawa</p>
+                        </div>
+
+                        <div class="misi-option"
+                             onclick="pilihMisi('anti', event)">
+                            <span class="misi-icon">🛡️</span>
+                            <h4>Si Anti Tabrakan</h4>
+                            <p>Lewati 10 rintangan tanpa kehilangan nyawa</p>
+                        </div>
+
+                        <div class="misi-option"
+                             onclick="pilihMisi('penakluk', event)">
+                            <span class="misi-icon">👑</span>
+                            <h4>Sang Penakluk</h4>
+                            <p>Lewati 20 rintangan dalam satu permainan</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOMBOL MULAI BERMAIN -->
+                <button id="start-game-button"
+                        onclick="startGame(event)">
+
+                    Mulai Bermain
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             HEADER PERMAINAN
+        ================================== -->
+
+        <div id="header">
+
+            <!-- SCORE -->
+            <h3>
+                Score : <span id="score">0</span> m
+            </h3>
+
+            <!-- NYAWA -->
+            <h3>
+                Nyawa : <span id="lives">❤️❤️❤️</span>
+            </h3>
+
+            <!-- IDENTITAS PEMBUAT -->
+            <!-- DIUBAH: style dipindah ke style.css (#header h5) -->
+            <h5>
+
+                <div>
+                    Created by Septian Eko Prasetyo, S.Pd., M.Eng. |
+                    Modified by Kayla Mutiara Dewi - 2605090076
+                </div>
+
+            </h5>
+
+            <!-- BINTANG -->
+            <h3>
+                Bintang : <span id="coin">0</span>
+            </h3>
+
+        </div>
+
+
+        <!-- =================================
+             HUD PROGRES TANTANGAN
+        ================================== -->
+
+        <div id="challenge-hud">
+
+            <div id="challenge-title">
+                Tantangan
+            </div>
+
+            <div class="progress-track">
+
+                <div id="challenge-progress-fill"></div>
+
+            </div>
+
+            <div id="challenge-progress-text">
+                0 / 0
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             HUD PROGRES MISI (DITAMBAH)
+        ================================== -->
+
+        <div id="misi-hud">
+
+            <div id="misi-title">Misi</div>
+
+            <div class="progress-track">
+                <div id="misi-progress-fill"></div>
+            </div>
+
+            <div id="misi-progress-text">0 / 0</div>
+
+        </div>
+
+
+        <!-- =================================
+             NOTIFIKASI TANTANGAN SELESAI
+        ================================== -->
+
+        <div id="challenge-notice">
+
+            <div class="notice-icon">
+                🏆
+            </div>
+
+            <h2>
+                Tantangan Selesai!
+            </h2>
+
+            <p>
+                Selamat! Kamu berhasil mencapai target skor!
+            </p>
+
+        </div>
+
+
+        <!-- =================================
+             AREA PERMAINAN
+        ================================== -->
+
+        <div id="area" onclick="jump()">
+
+            <div id="hewan"></div>
+
+        </div>
+
+
+        <!-- =================================
+             TOMBOL DAN LAYAR PAUSE (DITAMBAH)
+        ================================== -->
+
+        <button id="pause-button"
+                onclick="pauseGame(); this.blur();"
+                title="Jeda (P)">
+
+            ⏸
+
+        </button>
+
+        <div id="pause-screen">
+
+            <div class="pause-box">
+
+                <h2>Game Dijeda</h2>
+
+                <button class="btn-lanjut" onclick="resumeGame()">
+                    Lanjut
+                </button>
+
+                <button class="btn-ulang" onclick="retryGame()">
+                    Ulangi
+                </button>
+
+                <button class="btn-menu" onclick="backToMenu()">
+                    Ganti Mode
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             LAYAR MENANG (DITAMBAH)
+        ================================== -->
+
+        <div id="win-screen">
+
+            <div id="konfeti"></div>
+
+            <div class="win-box">
+
+                <div class="win-icon">🏆</div>
+
+                <h2>Kamu Menang!</h2>
+
+                <p id="win-text"></p>
+
+                <div class="win-info">
+                    <span>Skor: <b id="win-score">0</b></span>
+                    <span>⭐ <b id="win-coin">0</b></span>
+                    <span id="win-lives"></span>
+                </div>
+
+                <button id="next-level-button"
+                        onclick="mainLevelBerikutnya()">
+                    Level Berikutnya ▶
+                </button>
+
+                <button class="btn-ulang" onclick="retryGame()">
+                    Ulangi
+                </button>
+
+                <button class="btn-menu" onclick="backToMenu()">
+                    Ganti Mode
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             TOMBOL SUARA (DITAMBAH)
+        ================================== -->
+
+        <button id="sound-button"
+                onclick="toggleSuara(); this.blur();"
+                title="Suara (M)">
+
+            🔊
+
+        </button>
+
+
+        <!-- =================================
+             TAMPILAN GAME OVER
+        ================================== -->
+
+        <div id="game-over">
+
+            <h2 style="text-align: center;">
+                Game Over
+            </h2>
+
+            <p>
+                Skor Kamu:
+                <span id="final_score">0</span>
+            </p>
+
+            <!-- DITAMBAH: skor tertinggi -->
+            <p>
+                Skor Tertinggi:
+                <span id="high_score">0</span>
+            </p>
+
+            <div id="new-record">
+                🎉 Rekor Baru!
+            </div>
+
+            <!-- DITAMBAH: bintang yang didapat dan tabungan -->
+            <p class="go-bintang">
+                ⭐ +<span id="go_bintang">0</span> bintang masuk tabungan
+                <small>Total: <span class="saldo-bintang">0</span> ⭐</small>
+            </p>
+
+            <!-- TOMBOL RETRY -->
+            <button id="retry-button"
+                    onclick="retryGame()">
+
+                Retry
+
+            </button>
+
+            <!-- DIUBAH: Karakter dan Toko berdampingan -->
+            <div class="go-baris">
+
+                <!-- TOMBOL PILIH KARAKTER -->
+                <button id="character-button"
+                        onclick="showCharacter()">
+
+                    Karakter
+
+                </button>
+
+                <!-- DITAMBAH: TOMBOL TOKO -->
+                <button id="toko-button"
+                        onclick="bukaToko()">
+
+                    ⭐ Toko
+
+                </button>
+
+            </div>
+
+            <!-- DITAMBAH: TOMBOL GANTI MODE -->
+            <button id="menu-button"
+                    onclick="backToMenu()">
+
+                Ganti Mode
+
+            </button>
+
+        </div>
+
+
+        <!-- DIUBAH: panel karakter dipindah ke luar #game-over -->
+        <!-- =================================
+             PANEL PILIH KARAKTER
+        ================================== -->
+
+        <div id="character-panel">
+
+            <!-- TOMBOL TUTUP -->
+            <button id="close-character"
+                    onclick="closeCharacter()">
+
+                ×
+
+            </button>
+
+            <h2>
+                Pilih Karakter
+            </h2>
+
+            <div class="saldo-pill">
+                ⭐ Bintangmu: <b class="saldo-bintang">0</b>
+            </div>
+
+
+            <div class="character-list">
+
+                <!-- RUBAH -->
+                <div class="character-option active"
+                     onclick="selectCharacter('rubah', this)">
+
+                    <img src="images/hewan/imut_1.png" alt="Rubah">
+
+                    <span>Rubah</span>
+
+                </div>
+
+
+                <!-- PANDA -->
+                <div class="character-option"
+                     onclick="selectCharacter('panda', this)">
+
+                    <img src="images/hewan/panda_1.png" alt="Panda">
+
+                    <span>Panda</span>
+
+                </div>
+
+
+                <!-- KUCING -->
+                <div class="character-option"
+                     onclick="selectCharacter('kucing', this)">
+
+                    <img src="images/hewan/kucing_1.png" alt="Kucing">
+
+                    <span>Kucing</span>
+
+                </div>
+
+
+                <!-- KELINCI -->
+                <div class="character-option"
+                     onclick="selectCharacter('kelinci', this)">
+
+                    <img src="images/hewan/kelinci_1.png" alt="Kelinci">
+
+                    <span>Kelinci</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PESAN BUKA KARAKTER (DITAMBAH) -->
+            <div id="karakter-pesan" class="pesan-toko"></div>
+
+            <p class="catatan-karakter">
+                Klik karakter yang terkunci untuk membukanya dengan bintang.
+            </p>
+
+            <!-- TOMBOL GUNAKAN KARAKTER -->
+            <button onclick="applyCharacter()">
+
+                Pakai Karakter
+
+            </button>
+
+            <!-- TOMBOL KEMBALI -->
+            <button onclick="closeCharacter()">
+
+                Kembali
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         PANEL TOKO BINTANG (DITAMBAH)
+    ================================== -->
+
+    <div id="toko-panel">
+
+        <button id="close-toko" onclick="tutupToko()">×</button>
+
+        <h2>⭐ Toko Bintang</h2>
+
+        <div class="saldo-pill">
+            ⭐ Bintangmu: <b class="saldo-bintang">0</b>
+        </div>
+
+        <h3 class="toko-judul">🎉 Efek Menang</h3>
+        <div class="toko-list" id="toko-efek"></div>
+
+        <p class="catatan-karakter">
+            Efek menang muncul saat misi atau tantangan selesai.
+        </p>
+
+        <div id="toko-pesan" class="pesan-toko"></div>
+
+        <button class="toko-kembali" onclick="tutupToko()">Kembali</button>
+
+    </div>
+
+
+    <!-- =================================
+         FILE JAVASCRIPT
+    ================================== -->
+
+    <!-- Pesan agar HP diputar ke posisi landscape -->
+    <div id="putar-layar">
+        <div class="putar-ikon">📱↻</div>
+        <h2>Putar HP kamu</h2>
+        <p>Starry Paws paling seru dimainkan dalam posisi landscape (miring).</p>
+    </div>
+
+    <script src="script.js" type="text/javascript"></script>
+
+</body>
+
+</html>
